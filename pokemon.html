@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex — 5 Pokémon</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #fff;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(255, 203, 5, 0.5);
+    }
+
+    header p {
+      color: #aaa;
+      margin-top: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .card .number {
+      font-size: 0.85rem;
+      color: #888;
+      font-weight: 600;
+    }
+
+    .card img {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+      transition: transform 0.3s;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      margin: 0.75rem 0 0.5rem;
+      text-transform: capitalize;
+    }
+
+    .types {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .type {
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Colores por tipo */
+    .type-normal   { background: #A8A878; color: #fff; }
+    .type-fuego    { background: #F08030; color: #fff; }
+    .type-agua     { background: #6890F0; color: #fff; }
+    .type-planta   { background: #78C850; color: #fff; }
+    .type-electrico{ background: #F8D030; color: #333; }
+    .type-hielo    { background: #98D8D8; color: #333; }
+    .type-lucha    { background: #C03028; color: #fff; }
+    .type-veneno   { background: #A040A0; color: #fff; }
+    .type-tierra   { background: #E0C068; color: #333; }
+    .type-volador  { background: #A890F0; color: #fff; }
+    .type-psiquico { background: #F85888; color: #fff; }
+    .type-bicho    { background: #A8B820; color: #fff; }
+    .type-roca     { background: #B8A038; color: #fff; }
+    .type-fantasma { background: #705898; color: #fff; }
+    .type-dragon   { background: #7038F8; color: #fff; }
+    .type-siniestro{ background: #705848; color: #fff; }
+    .type-acero    { background: #B8B8D0; color: #333; }
+    .type-hada     { background: #EE99AC; color: #333; }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: #666;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>⚡ Pokédex</h1>
+    <p>5 Pokémon y sus tipos</p>
+  </header>
+
+  <main class="grid" id="pokemon-grid"></main>
+
+  <footer>
+    Datos de la PokéAPI · Imágenes oficiales
+  </footer>
+
+  <script>
+    const pokemones = [
+      { id: 25,  nombre: "Pikachu",   tipos: ["Eléctrico"] },
+      { id: 6,   nombre: "Charizard", tipos: ["Fuego", "Volador"] },
+      { id: 7,   nombre: "Squirtle",  tipos: ["Agua"] },
+      { id: 1,   nombre: "Bulbasaur", tipos: ["Planta", "Veneno"] },
+      { id: 94,  nombre: "Gengar",    tipos: ["Fantasma", "Veneno"] },
+    ];
+
+    const tipoClase = {
+      "Normal": "normal", "Fuego": "fuego", "Agua": "agua", "Planta": "planta",
+      "Eléctrico": "electrico", "Hielo": "hielo", "Lucha": "lucha", "Veneno": "veneno",
+      "Tierra": "tierra", "Volador": "volador", "Psíquico": "psiquico", "Bicho": "bicho",
+      "Roca": "roca", "Fantasma": "fantasma", "Dragón": "dragon", "Siniestro": "siniestro",
+      "Acero": "acero", "Hada": "hada"
+    };
+
+    const grid = document.getElementById("pokemon-grid");
+
+    pokemones.forEach(pokemon => {
+      const tiposHTML = pokemon.tipos
+        .map(t => `<span class="type type-${tipoClase[t]}">${t}</span>`)
+        .join("");
+
+      grid.innerHTML += `
+        <article class="card">
+          <span class="number">#${String(pokemon.id).padStart(3, "0")}</span>
+          <img
+            src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pokemon.id}.png"
+            alt="${pokemon.nombre}"
+            loading="lazy"
+          >
+          <h2>${pokemon.nombre}</h2>
+          <div class="types">${tiposHTML}</div>
+        </article>
+      `;
+    });
+  </script>
+
+</body>
+</html>
